@@ -43,17 +43,8 @@ class Booking(models.Model):
     def __str__(self):
         return f"Cart of {self.user.username}"
 
-
-class CartItem(models.Model):
-    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
-    room = models.ForeignKey(Room, on_delete=models.CASCADE)
-    check_in_date = models.DateField()
-    check_out_date = models.DateField() 
-    
-    def __str__(self):
-        return f"{self.room} in cart of {self.cart.user.username}"
-    
-class Booking(models.Model):
+   
+class BookingItem(models.Model):
     user = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
     room = models.ForeignKey(Room, on_delete=models.CASCADE)
     check_in_date = models.DateField()
@@ -61,7 +52,7 @@ class Booking(models.Model):
     total_price = models.DecimalField(max_digits=10, decimal_places=2)
     
     def __str__(self):
-        return f"{self.room} (Booking #{self.booking.pk})"
+        return f"{self.room} ({self.check_in_date} - {self.check_out_date})"
 
 
 class Payment(models.Model):
