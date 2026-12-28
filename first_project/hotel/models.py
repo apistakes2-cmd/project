@@ -41,16 +41,25 @@ class Booking(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Booking #{self.pk} - {self.user.username} ({self.get_status_display()})"
+        return f"Cart of {self.user.username}"
 
 
-class BookingItem(models.Model):
-    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="items")
+class CartItem(models.Model):
+    cart = models.ForeignKey(Cart, on_delete=models.CASCADE, related_name="items")
+    room = models.ForeignKey(Room, on_delete=models.CASCADE)
+    check_in_date = models.DateField()
+    check_out_date = models.DateField() 
+    
+    def __str__(self):
+        return f"{self.room} in cart of {self.cart.user.username}"
+    
+class Booking(models.Model):
+    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
     room = models.ForeignKey(Room, on_delete=models.CASCADE)
     check_in_date = models.DateField()
     check_out_date = models.DateField()
-   
-
+    total_price = models.DecimalField(max_digits=10, decimal_places=2)
+    
     def __str__(self):
         return f"{self.room} (Booking #{self.booking.pk})"
 
