@@ -126,3 +126,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+CSRF_COOKIE_SECURE = True
+STATICFILES_DIRS = [
+    BASE_DIR / "hotel/static",
+]

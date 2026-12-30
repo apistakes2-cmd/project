@@ -16,41 +16,38 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
-from . import views
+from hotel import views
 
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path("",include("hotel.urls")),
-    
-]
+
 app_name = 'hotel'
-urlpatterns = [ 
+urlpatterns = [  
+    path('admin/', admin.site.urls),
     path('', views.home, name='home'),
     
     path ('register/', views.register, name='register'), # ο Χρηστης
-    path ('login/', views.login, name='login'),
-    path ('logout/', views.logout, name='logout'),
+    #path ('login/', views.login, name='login'),
+    #path ('logout/', views.logout, name='logout'),
     
-    path('rooom-types/', views.room_types, name='room_types'),   #ειδη δωματιων
-    path('room-types/<int:room_type_id>/', views.room_type_detail, name='room_type_detail'),
-    path('room-types/<int:room_type_id>/book/', views.book_type, name='book_type_detail'),
+   # path('rooom-types/', views.room_types, name='room_types'),   #ειδη δωματιων
+   # path('room-types/<int:room_type_id>/', views.room_type_detail, name='room_type_detail'),
+    #path('room-types/<int:room_type_id>/book/', views.book_type, name='book_type_detail'),
     
-    path('rooms/', views.rooms, name='rooms_list'),   #δωματια
-    path('rooms/<int:room_id>/', views.room_detail, name='room_detail'),
+  # path('rooms/', views.rooms, name='rooms_list'),   #δωματια
+   # path('rooms/<int:room_id>/', views.room_detail, name='room_detail'),
     
-    path('booking-items/', views.bookings, name='booking_items_list'), #κρατησεις
-    path('booking-items/clear/', views.booking_detail, name='booking_detail'),
-    path('booking-items/<int:booking_id>/', views.booking_detail, name='booking_detail'),
-    path('booking-items/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
-    path('booking-items/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
+   # path('booking-items/', views.bookings, name='booking_items_list'), #κρατησεις
+   # path('booking-items/clear/', views.booking_detail, name='booking_detail'),
+   # path('booking-items/<int:booking_id>/', views.booking_detail, name='booking_detail'),
+    #path('booking-items/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
+    #path('booking-items/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
     
-    path('bookings/', views.bookings, name='bookings_list'),
-    path('bookings/<int:booking_id>/', views.booking_detail, name='booking_detail'),
-    path('bookings/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
-    path('bookings/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
+   # path('bookings/', views.bookings, name='bookings_list'),
+   # path('bookings/<int:booking_id>/', views.booking_detail, name='booking_detail'),
+   # path('bookings/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
+   # path('bookings/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
     
-    path('bookings/<int:booking_id>/payment/', views.payment_page, name='payment_page'),
-    path('bookings/<int:booking_id>/payment/process/', views.process_payment, name='process_payment'),\
-    path('payments/', views.payment_success, name='payment_success'),
-    path('payment/<int:payment_id>/', views.payment_details, name='payment_details'), 
+   # path('bookings/<int:booking_id>/payment/', views.payment_page, name='payment_page'),
+    #path('bookings/<int:booking_id>/payment/process/', views.process_payment, name='process_payment'),\
+   # path('payments/', views.payment_success, name='payment_success'),
+   # path('payment/<int:payment_id>/', views.payment_details, name='payment_details'), 
 ]
