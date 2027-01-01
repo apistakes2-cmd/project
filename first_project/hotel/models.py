@@ -1,19 +1,12 @@
 from django.db import models
 from django.conf import settings
+from django.contrib.auth.models import User 
 
-class UserProfile(models.Model):
-    username = models.CharField(max_length=50, unique=True) 
-    email = models.EmailField(max_length=254, unique=True)
-    password = models.CharField(max_length=128)
-    phone_number = models.CharField(max_length=20, unique=True,blank=False)
-    
-    def __str__(self):
-        return self.username
-    
 class Room_Type(models.Model):
     name = models.CharField(max_length=50, unique=True)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
+    image_name = models.CharField(max_length=100, blank=True)
     
     def __str__(self):
         return self.name
@@ -34,7 +27,7 @@ class Booking(models.Model):
         ("cancelled", "Ακυρωμένη"), 
     ]
 
-    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
     contact_phone = models.CharField(max_length=20)
     total_price = models.DecimalField(max_digits=10, decimal_places=2,default=0.00)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="pending")
@@ -45,7 +38,7 @@ class Booking(models.Model):
 
    
 class BookingItem(models.Model):
-    user = models.ForeignKey(UserProfile, on_delete=models.CASCADE)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
     room = models.ForeignKey(Room, on_delete=models.CASCADE)
     check_in_date = models.DateField()
     check_out_date = models.DateField()
@@ -68,6 +61,8 @@ class Payment(models.Model):
     
     def __str__(self):
         return f"Payment #{self.pk} - {self.amount}€"
+
+
 
 
     

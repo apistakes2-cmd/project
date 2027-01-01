@@ -9,14 +9,23 @@
 </head>
 <body>
     <h4>Εγγραφή</h4>
-    <form method="POST" action="/register/" enctype="multipart/form-data">
+    {% if form.errors %}
+        <div style="color: red;">
+            {{ form.errors }}
+        </div>
+    {% endif %}
+    <form method="POST">
         {% csrf_token %}
-        <input type="text" name="name" placeholder="Ονοματεπώνυμο" required><br>
-        <input type="email" name="email" placeholder="Email" required><br>
-        <input type="password" name="password" placeholder="Κωδικός" required><br>
-        <input type="number" name="phone" placeholder="Τηλέφωνο" required><br>
+        <input type="text" name="username"
+               placeholder="Όνομα χρήστη" required><br>
+        <input type="email" name="email"
+               placeholder="Email" required><br>
+        <input type="password" name="password1"
+               placeholder="Κωδικός" required><br>
+        <input type="password" name="password2"
+               placeholder="Επιβεβαίωση κωδικού" required><br>
         <button type="submit">Εγγραφή</button><br>
-        <a href="/login">Εχω ήδη λογαριασμό</a>
+        <a href="{% url 'login' %}">Έχω ήδη λογαριασμό</a>
     </form>
 </body>
 </html>

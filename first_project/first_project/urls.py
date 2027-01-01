@@ -15,39 +15,45 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import include, path
+from django.contrib.auth import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.urls import  path, reverse_lazy
+from django.contrib.auth import views as auth_views
+from django.views.generic import CreateView
 from hotel import views
+from django import forms
+class RegisterForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+
+    class Meta(UserCreationForm.Meta):
+        fields = ['username', 'email']
 
 
 app_name = 'hotel'
 urlpatterns = [  
     path('admin/', admin.site.urls),
     path('', views.home, name='home'),
-    
-    path ('register/', views.register, name='register'), # ο Χρηστης
-    #path ('login/', views.login, name='login'),
-    #path ('logout/', views.logout, name='logout'),
-    
-   # path('rooom-types/', views.room_types, name='room_types'),   #ειδη δωματιων
-   # path('room-types/<int:room_type_id>/', views.room_type_detail, name='room_type_detail'),
+    path('register/', CreateView.as_view(template_name='register.html',form_class=RegisterForm,success_url=reverse_lazy('login')),name='register'),
+    path ('login/', auth_views.LoginView.as_view(template_name='login.html',next_page='/room_types/'), name='login'), 
+    #path('logout/', auth_views.LogoutView.as_view(next_page='/login/'),
+      #   name='logout'),
+    path("room_types/", views.room_types, name='room_types'), #ειδη δωματιων
+    path('room-types/<int:room_type_id>/', views.room_type_detail, name='room_type_detail'), # change room types
     #path('room-types/<int:room_type_id>/book/', views.book_type, name='book_type_detail'),
+      
+   # path('booking-items/', auth_views.bookings, name='booking_items_list'), #κρατησεις
+   # path('booking-items/clear/', auth_views.booking_detail, name='booking_detail'),
+   # path('booking-items/<int:booking_id>/', auth_views.booking_detail, name='booking_detail'),
+   # path('booking-items/<int:booking_id>/update/', auth_views.cancel_booking, name='update_booking'),
+   # path('booking-items/<int:booking_id>/remove/', auth_views.cancel_booking, name='remove_booking'),
     
-  # path('rooms/', views.rooms, name='rooms_list'),   #δωματια
-   # path('rooms/<int:room_id>/', views.room_detail, name='room_detail'),
+   # path('bookings/', auth_views.bookings, name='bookings_list'),
+   # path('bookings/<int:booking_id>/', auth_views.booking_detail, name='booking_detail'),
+   # path('bookings/<int:booking_id>/update/', auth_views.cancel_booking, name='update_booking'),
+   # path('bookings/<int:booking_id>/remove/', auth_views.cancel_booking, name='remove_booking'),
     
-   # path('booking-items/', views.bookings, name='booking_items_list'), #κρατησεις
-   # path('booking-items/clear/', views.booking_detail, name='booking_detail'),
-   # path('booking-items/<int:booking_id>/', views.booking_detail, name='booking_detail'),
-    #path('booking-items/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
-    #path('booking-items/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
-    
-   # path('bookings/', views.bookings, name='bookings_list'),
-   # path('bookings/<int:booking_id>/', views.booking_detail, name='booking_detail'),
-   # path('bookings/<int:booking_id>/update/', views.cancel_booking, name='update_booking'),
-   # path('bookings/<int:booking_id>/remove/', views.cancel_booking, name='remove_booking'),
-    
-   # path('bookings/<int:booking_id>/payment/', views.payment_page, name='payment_page'),
-    #path('bookings/<int:booking_id>/payment/process/', views.process_payment, name='process_payment'),\
-   # path('payments/', views.payment_success, name='payment_success'),
-   # path('payment/<int:payment_id>/', views.payment_details, name='payment_details'), 
+   # path('bookings/<int:booking_id>/payment/', auth_views.payment_page, name='payment_page'),
+   # path('bookings/<int:booking_id>/payment/process/', auth_views.process_payment, name='process_payment'),\
+   # path('payments/', auth_views.payment_success, name='payment_success'),
+   # path('payment/<int:payment_id>/', auth_views.payment_details, name='payment_details'), 
 ]
