@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book {{ room_type.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+</head>
+<body>
+    <h2>Select Dates</h2>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="card">
+        <div class="room-info">
+            <h3>{{ room_type.name }}</h3>
+            <p class="price">{{ room_type.price }}€ / night</p>
+            {% if available_count > 0 %}
+                <p class="available">Available ({{ available_count }} left)</p>
+            {% else %}
+                <p class="unavailable">Unavailable</p>
+            {% endif %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="check_in">Check-in Date</label>
+            <input type="date" id="check_in" name="check_in" min="{{ today }}" required>
+
+            <label for="check_out">Check-out Date</label>
+            <input type="date" id="check_out" name="check_out" min="{{ today }}" required>
+
+            {% if available_count > 0 %}
+                <button type="submit" name="next" value="cart">Add to Cart &amp; Go to Cart</button>
+                <button type="submit" name="next" value="rooms" class="btn-secondary">Add to Cart &amp; Pick Another Room</button>
+            {% else %}
+                <button type="submit" disabled>Sold Out</button>
+            {% endif %}
+        </form>
+
+        <div class="links">
+            <a href="{% url 'room_types' %}">Back to Rooms</a>
+            <a href="{% url 'cart' %}">View Cart ({{ cart_count }})</a>
+        </div>
+    </div>
+</body>
+</html>

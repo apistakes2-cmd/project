@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f8f5f0;
+    color: #2c2c2c;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    padding: 36px 16px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: #1f2d3d;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #c59d5f;
+    margin: 10px auto 0;
+}
+
+.info,
+.error {
+    max-width: 680px;
+    margin: 0 auto 16px;
+    padding: 10px 14px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.info {
+    background-color: #ffffff;
+    border-left: 4px solid #c59d5f;
+}
+
+.error {
+    background-color: #fdecea;
+    color: #b42318;
+    border: 1px solid #f5c2c7;
+}
+
+.wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-top: 4px solid #c59d5f;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(31, 45, 61, 0.08);
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e6dfd3;
+}
+
+.item:first-child {
+    padding-top: 0;
+}
+
+.item h3 {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    color: #1f2d3d;
+    margin-bottom: 4px;
+}
+
+.item p {
+    font-size: 0.9rem;
+    color: #5a5a5a;
+}
+
+.rate {
+    color: #8a6d3b !important;
+    font-weight: 600;
+}
+
+.item-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.item-right strong {
+    font-size: 1.1rem;
+    color: #1f2d3d;
+}
+
+.btn-remove {
+    background-color: transparent;
+    color: #b42318;
+    border: 1px solid #f5c2c7;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-remove:hover {
+    background-color: #fdecea;
+}
+
+.add-more {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 16px;
+    border: 1.5px solid #1f2d3d;
+    color: #1f2d3d;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.add-more:hover {
+    background-color: #f0ebe2;
+}
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f5f0;
+    border-left: 4px solid #c59d5f;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    color: #1f2d3d;
+    font-size: 1.15rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #1f2d3d;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    border: 1px solid #d5cfc4;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #c59d5f;
+}
+
+.btn-confirm {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #1f2d3d;
+    color: #f8f5f0;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-confirm:hover {
+    background-color: #c59d5f;
+    color: #1f2d3d;
+}
+
+.empty {
+    text-align: center;
+    padding: 36px 20px;
+}
+
+.empty p {
+    color: #5a5a5a;
+    margin-bottom: 18px;
+}
+
+.empty .btn-confirm {
+    max-width: 220px;
+    margin: 0 auto;
+}

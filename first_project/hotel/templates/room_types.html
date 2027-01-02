@@ -1,23 +1,68 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="el">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Δωμάτια</title>
-    <link rel="stylesheet" href="{% static 'css/room_types.css' %}">
+    <title>Available Rooms</title>
+    <link rel="stylesheet" href="{% static 'css/rooms.css' %}">
 </head>
 <body>
+    <<div class="top-bar">
+        <a href="{% url 'home' %}">Home</a>
+        <div class="top-actions">
+            <a href="{% url 'cart' %}" class="cart-link">Cart ({{ cart_count }})</a>
+            {% if user.is_authenticated %}
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">Log Out</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </div>
+    </div>
     <h2>Available Rooms</h2>
-    <ul>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% if "success" in message.tags %}
+                <div class="modal-overlay" id="successModal">
+                    <div class="modal-box">
+                        <div class="modal-icon">&#10003;</div>
+                        <h3>Booking Confirmed!</h3>
+                        <p>{{ message }}</p>
+                        <button type="button" onclick="document.getElementById('successModal').style.display='none'">Got it</button>
+                    </div>
+                </div>
+            {% else %}
+                <p class="info-banner">{{ message }} — <a href="{% url 'cart' %}">Go to Cart</a></p>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <ul class="rooms-grid">
         {% for room_type in room_types %}
-            <li>
+            <li class="room-card">
+                {% if room_type.image_name %}
+                    <img src="{% static 'images/'|add:room_type.image_name %}" alt="{{ room_type.name }}">
+                {% endif %}
                 <h3>{{ room_type.name }}</h3>
-                <p>Price: {{ room_type.price }}€</p>
-                <p>Status: {{ room_type.status }}</p>
-                <p>Description: {{ room_type.description }}</p>
-                <img src="{% static 'images/'|add:room_type.image_name %}" alt="{{ room_type.name }}">
-                <a href="{% url 'room_type_detail' room_type.id %}" class="btn-book">Book Now</a>
+                <p class="price">{{ room_type.price }}€ / night</p>
+
+                {% if room_type.available_rooms > 0 %}
+                    <p class="available">Available ({{ room_type.available_rooms }} left)</p>
+                {% else %}
+                    <p class="unavailable">Unavailable</p>
+                {% endif %}
+
+                <p class="desc">{{ room_type.description }}</p>
+
+                {% if room_type.available_rooms > 0 %}
+                    <a href="{% url 'book_room' room_type.id %}" class="btn">Book Now</a>
+                {% else %}
+                    <span class="btn disabled">Sold Out</span>
+                {% endif %}
             </li>
         {% endfor %}
     </ul>
